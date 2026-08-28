@@ -32,6 +32,20 @@ the wording that was typed.
 Supported constraint types include availability windows, ordering, day spacing, capacity limits, and
 forbidden assignments, plus implicit no-overlap handled by the compiler rather than the model.
 
+## Architecture
+
+UML class diagram of the running system: the interface layer, the translator, the constraint
+representation, the compiler, the Z3 solver wrapper, and the reporter that turns results back into
+English.
+
+![UML class diagram](docs/uml-class-diagram.png)
+
+Entity relationship diagram of the same data. The application itself persists nothing, so this models
+the pipeline's data as if it were stored, which is the data design for a version that remembers its
+work.
+
+![ER diagram](docs/er-diagram.png)
+
 ## Correctness
 
 The deterministic half of the system is validated by a hand-authored benchmark of 30 problems, 20
@@ -49,6 +63,8 @@ FastAPI for the demo interface, and a dependency-free HTML, CSS, and JavaScript 
 | File | What it does | State |
 | --- | --- | --- |
 | `nl-constraint-solver-demo.mp4` | Screen recording of the running application | Complete |
+| `docs/uml-class-diagram.png` | UML class diagram of the system | Complete |
+| `docs/er-diagram.png` | Entity relationship diagram of the pipeline data | Complete |
 | `README.md` | This overview | Complete |
 
 This is a showcase repository. The source lives in a private course repository, so there is nothing
